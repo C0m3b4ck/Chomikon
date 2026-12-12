@@ -1,0 +1,14 @@
+title: Balonowe urodziny brata
+memory_limit: 131072
+time_limit: 300
+
+scores:
+    1: 10
+    2: 10
+    3: 10
+    4: 30
+    5: 40
+
+override_limits:
+  py:
+    time_limit: 600
