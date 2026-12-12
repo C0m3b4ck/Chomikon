@@ -30,7 +30,7 @@ int main()
 	// compute
 	sort(boxes.begin(), boxes.end(), greater<long long>());
 	sort(balls.begin(), balls.end(), greater<long long>());
-	long long tries = 0;
+	long long turns = 0;
 	long long sum_boxes = 0;
 	long long sum_balls = 0;
 	for (long long i = 0; i < N; i++) // sum boxes
@@ -47,7 +47,26 @@ int main()
 	}
 	else
 	{
-		cout << "NOT DONE YET\n"; // TO DO (DEBUG)
+		long long tmp = 0; // "carry"
+		for (long long i = 0; i < N; i++) // for every box
+		{
+			while (tmp < boxes[i])
+			{
+				tmp = tmp + balls[0]; // always adds largest
+				turns = turns + 1;
+				swap(balls[0], balls.back());
+				balls.pop_back();
+			}
+		}
+		// output
+		if (turns > R)
+		{
+			cout << "NIE\n" << turns << "\n"; // more turns required
+		}
+		else
+		{
+			cout << "TAK\n" << (sum_balls - sum_boxes) << "\n";
+		}
 	}
 	return 0;
 }
