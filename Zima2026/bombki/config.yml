@@ -1,14 +1,25 @@
-title: Balonowe urodziny brata
-memory_limit: 131072
-time_limit: 300
+title: Pakowanie Bombek
+# Limity dobrane do maksymalnych wartości z treści zadania (N <= 10 000 000,
+# R, V, L <= 100 000 000). Rozwiązanie wzorcowe trzyma wszystkie liczby
+# w wektorach (8 B/szt.) i sortuje oba zbiory, więc pamięć rośnie liniowo
+# z liczbą odczytanych liczb, a czas z N log N. 256 MB i 3000 ms dają duży
+# zapas na testy z N = 10^7 (~80 MB RAM, ~1 s, plik wejściowy do ~90 MB).
+memory_limit: 262144   # KB, czyli 256 MB
+time_limit: 3000       # ms
 
+# Grupy testów zgodne z tabelą oceniania (ograniczenia wejściowe):
+#   grupa 1: N = 1                        -> 10 pkt
+#   grupa 2: N >= 100                     -> 20 pkt
+#   grupa 3: brak dodatkowych ograniczeń  -> 40 pkt
+# Wiersz "Poprawny tylko pierwszy wiersz | 30" to punktacja częściowa:
+# przyznaje ją checkerka (prog/bom_chk.cpp), zwracając 30% dla wyniku,
+# w którym poprawny jest tylko pierwszy wiersz (100% przy obu, 0% gdy
+# pierwszy wiersz się nie zgadza).
 scores:
     1: 10
-    2: 10
-    3: 10
-    4: 30
-    5: 40
+    2: 20
+    3: 40
 
 override_limits:
   py:
-    time_limit: 600
+    time_limit: 6000

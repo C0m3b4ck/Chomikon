@@ -14,6 +14,7 @@ int main()
 	long long O = 0;
 	long long R = 0;
 	cin >> N >> R;
+	boxes.reserve(N); // without reserve the vector doubles capacity and may exceed the memory limit
 	for (long long i = 0; i < N; i++)
 	{
 		long long tmp = 0;
@@ -21,6 +22,7 @@ int main()
 		boxes.emplace_back(tmp);
 	}
 	cin >> O;
+	balls.reserve(O);
 	for (long long i = 0; i < O; i++)
 	{
 		long long tmp = 0;
@@ -28,8 +30,8 @@ int main()
 		balls.emplace_back(tmp);
 	}
 	// compute
-	sort(boxes.begin(), boxes.end(), greater<long long>());
-	sort(balls.begin(), balls.end(), greater<long long>());
+	sort(boxes.begin(), boxes.end(), greater<long long>()); // descending - largest box first
+	sort(balls.begin(), balls.end());                       // ascending - largest ball at the end
 	long long turns = 0;
 	long long sum_boxes = 0;
 	long long sum_balls = 0;
@@ -52,11 +54,11 @@ int main()
 		{
 			while (tmp < boxes[i])
 			{
-				tmp = tmp + balls[0]; // always adds largest
+				tmp = tmp + balls.back(); // always the largest remaining ball
 				turns = turns + 1;
-				swap(balls[0], balls.back());
 				balls.pop_back();
 			}
+			tmp = tmp - boxes[i]; // overflow continues to the next box
 		}
 		// output
 		if (turns > R)
