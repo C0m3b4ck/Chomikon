@@ -47,10 +47,8 @@ int main(int argc, char** argv)
 {
 	if (argc < 4)
 	{
-		cout << "WRONG\n";
-		cout << "Uzycie: " << (argc > 0 ? argv[0] : "bomchk")
-		     << " plik.in odpowiedz_uzytkownika plik.out\n";
-		cout << "0\n";
+		// bez plikow nie ma czego oceniac - bez komunikatu "usage"
+		cout << "WRONG\n" << "\n" << "0\n";
 		return 0;
 	}
 
@@ -72,23 +70,18 @@ int main(int argc, char** argv)
 	{
 		// "poprawny tylko pierwszy wiersz" - 30% punktow
 		cout << "OK\n";
-		cout << "oczekiwano: " << e2 << ", otrzymano: " << g2
-		     << " (poprawny tylko pierwszy wiersz)\n";
+		cout << "oczekiwano: " << e1 << " " << e2
+		     << ", otrzymano: " << g1 << " " << g2 << "\n";
 		cout << "30\n";
 	}
 	else
 	{
-		// pierwszy wiersz (TAK/NIE) niezgodny ze wzorcem - 0%
-		string comment;
-		if (!line1ok)
-			comment += "oczekiwano: " + e1 + ", otrzymano: " + g1;
-		if (!line2ok)
-		{
-			if (!comment.empty())
-				comment += "; ";
-			comment += "oczekiwano: " + e2 + ", otrzymano: " + g2;
-		}
-		cout << "WRONG\n" << comment << "\n0\n";
+		// wynik niezgodny ze wzorcem - 0%; komentarz w jednej linii:
+		// "oczekiwano: <linia1> <linia2>, otrzymano: <linia1> <linia2>"
+		cout << "WRONG\n"
+		     << "oczekiwano: " << e1 << " " << e2
+		     << ", otrzymano: " << g1 << " " << g2 << "\n"
+		     << "0\n";
 	}
 	return 0;
 }

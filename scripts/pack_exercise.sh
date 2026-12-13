@@ -129,7 +129,9 @@ ls "$STAGE/$NAME/doc/"*.pdf  >/dev/null 2>&1 || warn "no .pdf statement in doc/"
 rm -f -- "$OUT"
 (
     cd "$STAGE"
-    find "$NAME" -type f | LC_ALL=C sort | zip -q "$OUT" -@
+    # directories must be explicit entries: sinolpack's identify() looks for
+    # the top-level dir via the archive's directory list (files-only zips fail)
+    find "$NAME" | LC_ALL=C sort | zip -q "$OUT" -@
 ) || die "zip creation failed"
 
 # ---- report --------------------------------------------------------------------
