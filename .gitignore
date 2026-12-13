@@ -1,5 +1,23 @@
+# Szkopuł / tooling
 *.tkn
-*.exe
-*.bin
-*.out
 
+# Compiled binaries & objects — Windows
+*.exe
+*.dll
+*.obj
+*.lib
+
+# Compiled binaries & objects — Linux/Unix
+*.out
+*.bin
+*.o
+*.a
+*.so
+*.so.*
+
+# Compiled binaries & objects — macOS
+*.dylib
+
+# Lock files
+*.lock
+.~lock.*#
