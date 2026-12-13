@@ -21,3 +21,6 @@
 # Lock files
 *.lock
 .~lock.*#
+
+# OIOI local test environment (full oioioi clone, used to test problem packages)
+OIOIOI_test/

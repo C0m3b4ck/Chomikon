@@ -48,7 +48,7 @@ int main(int argc, char** argv)
 	if (argc < 4)
 	{
 		cout << "WRONG\n";
-		cout << "Uzycie: " << (argc > 0 ? argv[0] : "bom_chk")
+		cout << "Uzycie: " << (argc > 0 ? argv[0] : "bomchk")
 		     << " plik.in odpowiedz_uzytkownika plik.out\n";
 		cout << "0\n";
 		return 0;

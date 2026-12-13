@@ -10,15 +10,15 @@ time_limit: 3000       # ms
 # Grupy testów zgodne z tabelą oceniania (ograniczenia wejściowe):
 #   grupa 1: N = 1                        -> 10 pkt
 #   grupa 2: N >= 100                     -> 20 pkt
-#   grupa 3: brak dodatkowych ograniczeń  -> 40 pkt
-# Wiersz "Poprawny tylko pierwszy wiersz | 30" to punktacja częściowa:
-# przyznaje ją checkerka (prog/bom_chk.cpp), zwracając 30% dla wyniku,
-# w którym poprawny jest tylko pierwszy wiersz (100% przy obu, 0% gdy
-# pierwszy wiersz się nie zgadza).
+#   grupa 3: brak dodatkowych ograniczeń  -> 70 pkt
+# Wiersz "Poprawny tylko pierwszy wiersz | 30" to punktacja częściowa
+# (30% z 100 pkt): przyznaje ją checkerka (prog/bomchk.cpp), zwracając
+# 30% dla wyniku, w którym poprawny jest tylko pierwszy wiersz (100%
+# przy obu, 0% gdy pierwszy wiersz się nie zgadza).
 scores:
     1: 10
     2: 20
-    3: 40
+    3: 70
 
 override_limits:
   py:
